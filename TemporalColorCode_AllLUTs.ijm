@@ -211,22 +211,23 @@ function runColorCode(srcID, ww, hh, channels, slices, frames) {
     }
 }
 
-// ---- LUT enumeration ----
-// The original plugin builds this list via eval("script", ...) (Rhino/JavaScript)
-// introspecting the Image>Lookup Tables menu, and a folder-scan fallback missed
-// several entries. This is the exact, verbatim list read off the plugin's own
-// "Color Code Settings" LUT dropdown, in the order it appears there.
+// Builds the plugin's LUT dropdown list for whichever Fiji is running: the
+// LUTs built into ImageJ plus every .lut file in its luts folder.
 function makeLUTsArray() {
-    return newArray(
-        "Fire", "Grays", "Ice", "Spectrum", "3-3-2 RGB", "Red", "Green", "Blue",
-        "Cyan", "Magenta", "Yellow", "Red/Green",
-        "16 colors", "5 ramps", "6 shades", "blue orange icb", "brgbcmyw", "cool",
-        "Cyan Hot", "edges", "gem", "glasbey", "glasbey inverted", "glasbey on dark",
-        "glow", "Green Fire Blue", "Hi", "HiLo", "ICA", "ICA2", "ICA3", "Magenta Hot",
-        "mpl-inferno", "mpl-magma", "mpl-plasma", "mpl-viridis", "Orange Hot", "phase",
-        "physics", "Rainbow RGB", "Red Hot", "royal", "sepia", "smart", "thal",
-        "thallium", "Thermal", "unionjack", "Yellow Hot"
-    );
+    names = newArray("Fire", "Grays", "Ice", "Spectrum", "3-3-2 RGB", "Red",
+        "Green", "Blue", "Cyan", "Magenta", "Yellow", "Red/Green");
+    files = getFileList(getDirectory("luts"));
+    for (i = 0; i < files.length; i++) {
+        if (endsWith(files[i], ".lut")) {
+            name = substring(files[i], 0, lengthOf(files[i]) - 4);
+            name = replace(name, "_", " ");   // the menu shows spaces
+            found = false;
+            for (j = 0; j < names.length; j++)
+                if (names[j] == name) found = true;
+            if (!found) names = Array.concat(names, name);
+        }
+    }
+    return names;
 }
 
 function CreateScale(lutstr, beginf, endf) {

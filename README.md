@@ -9,7 +9,7 @@ plugin (Kota Miura, EMBL Heidelberg).
 
 Rather than running the plugin once per LUT by hand, these macros embed its
 core colour-coding logic directly and loop it over every LUT in its dialog
-(49 in total), saving one PNG per LUT and closing each result as it goes.
+(49 in a standard Fiji), saving one PNG per LUT and closing each result as it goes.
 The calibration/colour-scale bar is disabled for every run.
 
 ## Scripts
@@ -30,7 +30,7 @@ The calibration/colour-scale bar is disabled for every run.
 2. **File > New > Script...**, set the language to **IJM**, paste in the
    contents of the macro, and click **Run** (or **Plugins > New > Macro**).
 3. When prompted, choose the folder to save the PNGs into.
-4. The macro loops over all 49 LUTs, saving `<LUT name>.png` (or
+4. The macro loops over every installed LUT, saving `<LUT name>.png` (or
    `<LUT name>_reversed.png`) for each into that folder, then closes the
    result window before moving to the next LUT.
 
